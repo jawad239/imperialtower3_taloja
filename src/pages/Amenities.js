@@ -140,14 +140,17 @@ function Amenities() {
             <Slider {...settings}>
               <img
                 src="/images/amenities1.jpeg"
+                alt=""
                 style={{ width: "100%", height: "55vh", objectFit: "cover" }}
               />
               <img
                 src="/images/amenities2.jpeg"
+                alt=""
                 style={{ width: "100%", height: "55vh", objectFit: "cover" }}
               />
               <img
                 src="/images/amenities3.jpeg"
+                alt=""
                 style={{ width: "100%", height: "55vh", objectFit: "cover" }}
               />
             </Slider>
