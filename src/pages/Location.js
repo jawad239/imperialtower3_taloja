@@ -27,6 +27,7 @@ function Location() {
           boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
           padding: "40px",
         }}
+        className="location-box"
       >
         {/* Heading */}
         <motion.div
@@ -34,6 +35,7 @@ function Location() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
           style={{ textAlign: "center", marginBottom: "30px" }}
+          className="location-header"
         >
           <h1
             style={{
@@ -50,7 +52,7 @@ function Location() {
           </p>
         </motion.div>
 
-        {/* Content */}
+        {/* Content Grid */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -61,8 +63,9 @@ function Location() {
             alignItems: "flex-start",
             gap: "40px",
           }}
+          className="location-grid"
         >
-          {/* Left: List */}
+          {/* Left List */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -82,8 +85,8 @@ function Location() {
                 "Proposed Turbhe–Kharghar Tunnel – 10 Min",
                 "Kharghar Railway Station – 15 Min",
                 "Navi Mumbai International Airport – 30 Min",
-                "Atal Setu Sea Link (Longest Bridge) – 45 Min",
-                "Educational, Entertainment, Market in Close Proximity",
+                "Atal Setu Sea Link – 45 Min",
+                "Educational, Entertainment, Market nearby",
               ].map((item, i) => (
                 <motion.li
                   key={i}
@@ -99,6 +102,7 @@ function Location() {
                     position: "relative",
                     cursor: "default",
                   }}
+                  className="location-list"
                 >
                   <span
                     style={{
@@ -117,7 +121,7 @@ function Location() {
             </ul>
           </motion.div>
 
-          {/* Right: Map */}
+          {/* Right Map */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -127,6 +131,7 @@ function Location() {
               overflow: "hidden",
               boxShadow: "0 0 10px rgba(0,0,0,0.1)",
             }}
+            className="location-map"
           >
             <iframe
               title="Imperial Tower 3 Location"
@@ -136,10 +141,50 @@ function Location() {
               style={{ border: "0" }}
               allowFullScreen=""
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
             ></iframe>
           </motion.div>
         </motion.div>
+
+        {/* RESPONSIVE CSS */}
+        <style>
+          {`
+            @media (max-width: 900px) {
+              .location-grid {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+              }
+
+              .location-map iframe {
+                height: 320px !important;
+              }
+            }
+
+            @media (max-width: 600px) {
+              .location-box {
+                padding: 20px !important;
+              }
+
+              .location-header h1 {
+                font-size: 28px !important;
+              }
+
+              .location-header p {
+                font-size: 16px !important;
+              }
+
+              .location-list {
+                font-size: 15px !important;
+                padding-left: 20px !important;
+              }
+            }
+
+            @media (max-width: 430px) {
+              .location-map iframe {
+                height: 260px !important;
+              }
+            }
+          `}
+        </style>
       </motion.div>
     </motion.div>
   );

@@ -29,6 +29,7 @@ function Contact() {
           textAlign: "center",
           fontFamily: "'Poppins', sans-serif",
         }}
+        className="contact-box"
       >
         {/* Header */}
         <motion.h1
@@ -42,6 +43,7 @@ function Contact() {
             marginBottom: "15px",
             fontFamily: "'Playfair Display', serif",
           }}
+          className="contact-title"
         >
           Contact Us
         </motion.h1>
@@ -56,6 +58,7 @@ function Contact() {
             marginBottom: "40px",
             fontWeight: "500",
           }}
+          className="contact-sub"
         >
           For booking inquiries, site visits, or project information — reach out to us.
         </motion.p>
@@ -66,6 +69,7 @@ function Contact() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.8 }}
           style={{ marginBottom: "30px", lineHeight: "1.8" }}
+          className="contact-section"
         >
           <h3
             style={{
@@ -73,6 +77,7 @@ function Contact() {
               fontWeight: "700",
               marginBottom: "8px",
             }}
+            className="contact-heading"
           >
             📍 Site Address
           </h3>
@@ -82,6 +87,7 @@ function Contact() {
               fontSize: "16px",
               fontWeight: "500",
             }}
+            className="contact-text"
           >
             Survey No. 1/1/4, 1/1/5 & 1/8/A, at Koynavale Village,<br />
             Near RTO, Taloja, Phase - 2, Navi Mumbai, Maharashtra - 410208
@@ -94,6 +100,7 @@ function Contact() {
               marginTop: "25px",
               marginBottom: "8px",
             }}
+            className="contact-heading"
           >
             🏢 Booking Office
           </h3>
@@ -103,6 +110,7 @@ function Contact() {
               fontSize: "16px",
               fontWeight: "500",
             }}
+            className="contact-text"
           >
             Shop No. 7 & 8, SM River, Plot No. 16, Sector - 08, Taloja, Phase - 1, Navi Mumbai - 410208
             <br />
@@ -133,6 +141,7 @@ function Contact() {
               fontWeight: "700",
               marginBottom: "10px",
             }}
+            className="contact-heading"
           >
             📞 For Booking Contact
           </h3>
@@ -143,12 +152,13 @@ function Contact() {
               color: "#333",
               letterSpacing: "1px",
             }}
+            className="contact-phone"
           >
             99303 57927 / 89760 74536 / 37
           </p>
         </motion.div>
 
-        {/* Footer Note */}
+        {/* Footer */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -159,9 +169,68 @@ function Contact() {
             marginTop: "40px",
             fontStyle: "italic",
           }}
+          className="contact-footer"
         >
           © {new Date().getFullYear()} S.M. Hitech Developers | All Rights Reserved
         </motion.p>
+
+        {/* RESPONSIVE CSS */}
+        <style>
+          {`
+            @media (max-width: 768px) {
+              .contact-box {
+                padding: 35px !important;
+              }
+              .contact-title {
+                font-size: 30px !important;
+              }
+              .contact-sub {
+                font-size: 16px !important;
+              }
+            }
+
+            @media (max-width: 480px) {
+              .contact-box {
+                padding: 25px !important;
+              }
+              .contact-title {
+                font-size: 26px !important;
+              }
+              .contact-sub {
+                font-size: 15px !important;
+              }
+              .contact-text {
+                font-size: 14px !important;
+                line-height: 1.6 !important;
+              }
+              .contact-heading {
+                font-size: 16px !important;
+              }
+              .contact-phone {
+                font-size: 17px !important;
+              }
+              .contact-footer {
+                font-size: 13px !important;
+              }
+            }
+
+            @media (max-width: 360px) {
+              .contact-title {
+                font-size: 23px !important;
+              }
+              .contact-sub {
+                font-size: 14px !important;
+              }
+              .contact-text {
+                font-size: 13px !important;
+              }
+              .contact-phone {
+                font-size: 16px !important;
+                letter-spacing: 0.5px !important;
+              }
+            }
+          `}
+        </style>
       </motion.div>
     </motion.div>
   );

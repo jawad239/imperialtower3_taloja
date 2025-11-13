@@ -28,6 +28,7 @@ function BuilderInfo() {
           padding: "40px",
           textAlign: "center",
         }}
+        className="builder-box"
       >
         {/* Header */}
         <motion.h1
@@ -40,6 +41,7 @@ function BuilderInfo() {
             fontWeight: "700",
             marginBottom: "20px",
           }}
+          className="builder-title"
         >
           About the Builder
         </motion.h1>
@@ -55,21 +57,24 @@ function BuilderInfo() {
             fontWeight: "500",
             fontStyle: "italic",
           }}
+          className="builder-subtitle"
         >
           “Building Dreams, Strengthening Foundations, and Crafting a Legacy of Trust.”
         </motion.h2>
 
-        {/* Logo and Company Info */}
+        {/* Logo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
           style={{ marginBottom: "25px" }}
+          className="builder-logo-box"
         >
           <img
             src="/images/sm-hitech-logo.png"
             alt="S.M. Hitech Developers Logo"
             style={{ width: "130px", marginBottom: "15px" }}
+            className="builder-logo"
           />
           <h2 style={{ color: "#b38728", marginBottom: "5px" }}>S.M. HITECH DEVELOPERS</h2>
           <p style={{ fontStyle: "italic", color: "#666" }}>
@@ -89,6 +94,7 @@ function BuilderInfo() {
             color: "#333",
             marginBottom: "30px",
           }}
+          className="builder-text"
         >
           <p>
             <strong>S.M. Hitech Developers</strong> is one of the most trusted and dynamic names in
@@ -103,22 +109,19 @@ function BuilderInfo() {
             commercial spaces that reflect both excellence and elegance. Every project they
             undertake is built on the foundation of{" "}
             <strong>quality, transparency, and perfection</strong> — ensuring that each customer’s
-            dream is turned into a tangible, lifelong reality.
+            dream becomes a lifelong reality.
           </p>
 
           <p>
-            The hallmark of their success lies in their work ethics, precision, and passion for
-            redefining Indian infrastructure. Over the years, the group has earned not just
-            recognition but also the{" "}
-            <strong>heartfelt appreciation of its clients and homeowners</strong> — which stands as
-            the true testament to their hard work and dedication.
+            Their success lies in their work ethics, precision, and passion for redefining Indian
+            infrastructure. Over the years, the group has earned not just recognition but also the{" "}
+            <strong>heartfelt appreciation of clients and homeowners</strong>.
           </p>
 
           <p>
             Whether it's residential towers or commercial landmarks, every creation by S.M. Hitech
-            Developers carries a distinct signature of superior craftsmanship and timeless value.
-            Their focus on design, detailing, and delivery has positioned them as a forward-thinking
-            developer shaping the future of Navi Mumbai’s skyline.
+            Developers carries a signature of superior craftsmanship and timeless value — shaping
+            the future of Navi Mumbai’s skyline.
           </p>
         </motion.div>
 
@@ -146,9 +149,55 @@ function BuilderInfo() {
             fontWeight: "600",
             fontStyle: "italic",
           }}
+          className="builder-quote"
         >
           “S.M. Hitech Developers — Building not just homes, but happiness that lasts generations.”
         </motion.p>
+
+        {/* RESPONSIVE CSS */}
+        <style>
+          {`
+            @media (max-width: 820px) {
+              .builder-box {
+                padding: 30px !important;
+              }
+            }
+
+            @media (max-width: 600px) {
+              .builder-title {
+                font-size: 30px !important;
+              }
+              .builder-subtitle {
+                font-size: 18px !important;
+              }
+              .builder-logo {
+                width: 100px !important;
+              }
+              .builder-text {
+                font-size: 15px !important;
+                line-height: 1.7 !important;
+              }
+            }
+
+            @media (max-width: 430px) {
+              .builder-title {
+                font-size: 26px !important;
+              }
+              .builder-subtitle {
+                font-size: 16px !important;
+              }
+              .builder-logo {
+                width: 80px !important;
+              }
+              .builder-text {
+                font-size: 14px !important;
+              }
+              .builder-quote {
+                font-size: 16px !important;
+              }
+            }
+          `}
+        </style>
       </motion.div>
     </motion.div>
   );

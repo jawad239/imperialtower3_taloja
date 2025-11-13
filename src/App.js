@@ -1,4 +1,3 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Overview from "./pages/Overview";
@@ -11,19 +10,49 @@ import Contact from "./pages/Contact";
 
 function App() {
   return (
-    <Router>
+    <>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/overview" element={<Overview />} />
-        <Route path="/amenities" element={<Amenities />} />
-        <Route path="/specifications" element={<ProjectSpecifications />} />
-        <Route path="/floor-plans" element={<FloorPlans />} />
-        <Route path="/location" element={<Location />} />
-        <Route path="/builder" element={<Builder />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </Router>
+
+      {/* SECTION: HOME */}
+      <section id="home">
+        <Home />
+      </section>
+
+      {/* SECTION: OVERVIEW */}
+      <section id="overview" style={{ scrollMarginTop: "90px" }}>
+        <Overview />
+      </section>
+
+      {/* SECTION: AMENITIES */}
+      <section id="amenities" style={{ scrollMarginTop: "90px" }}>
+        <Amenities />
+      </section>
+
+      {/* SECTION: SPECIFICATIONS */}
+      <section id="specifications" style={{ scrollMarginTop: "90px" }}>
+        <ProjectSpecifications />
+      </section>
+
+      {/* SECTION: FLOOR PLANS */}
+      <section id="floorplans" style={{ scrollMarginTop: "90px" }}>
+        <FloorPlans />
+      </section>
+
+      {/* SECTION: LOCATION */}
+      <section id="location" style={{ scrollMarginTop: "90px" }}>
+        <Location />
+      </section>
+
+      {/* SECTION: BUILDER INFO */}
+      <section id="builder" style={{ scrollMarginTop: "90px" }}>
+        <Builder />
+      </section>
+
+      {/* SECTION: CONTACT */}
+      <section id="contact" style={{ scrollMarginTop: "90px" }}>
+        <Contact />
+      </section>
+    </>
   );
 }
 

@@ -120,14 +120,15 @@ function ProjectSpecifications() {
         </p>
       </motion.div>
 
-      {/* Grid of Specifications */}
+      {/* Grid */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.5 }}
+        className="spec-grid"
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
           gap: "25px",
           maxWidth: "1100px",
           margin: "0 auto",
@@ -141,15 +142,14 @@ function ProjectSpecifications() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{
               duration: 0.7,
-              delay: 0.4 + index * 0.1, // 🔹 stagger effect
+              delay: 0.4 + index * 0.1,
             }}
-            whileHover={{ scale: 1.05, boxShadow: "0 8px 20px rgba(0,0,0,0.2)" }}
+            whileHover={{ scale: 1.05 }}
             style={{
               backgroundColor: "white",
               borderRadius: "15px",
               boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
               padding: "25px",
-              transition: "transform 0.3s ease",
             }}
           >
             <h3
@@ -183,6 +183,36 @@ function ProjectSpecifications() {
           </motion.div>
         ))}
       </motion.div>
+
+      {/* RESPONSIVE CSS */}
+      <style>
+        {`
+          @media (max-width: 768px) {
+            .spec-grid {
+              padding: 0 10px;
+              gap: 18px;
+            }
+            h1 {
+              font-size: 28px !important;
+            }
+            p {
+              font-size: 16px !important;
+            }
+          }
+
+          @media (max-width: 480px) {
+            .spec-grid div {
+              padding: 18px !important;
+            }
+            .spec-grid h3 {
+              font-size: 18px !important;
+            }
+            .spec-grid li {
+              font-size: 15px !important;
+            }
+          }
+        `}
+      </style>
     </motion.div>
   );
 }

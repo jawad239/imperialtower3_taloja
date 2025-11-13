@@ -1,10 +1,17 @@
-import { Link } from "react-router-dom";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react"; // for hamburger icon (install lucide-react if not yet)
+import { Menu, X } from "lucide-react";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+    setIsOpen(false);
+  };
 
   return (
     <motion.nav
@@ -29,16 +36,19 @@ function Navbar() {
           margin: "0 auto",
         }}
       >
-        {/* 🔹 Logo Section */}
-        <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
+        {/* Logo */}
+        <div
+          onClick={() => scrollToSection("home")}
+          style={{ cursor: "pointer", display: "flex", alignItems: "center" }}
+        >
           <img
-            src="/images/sm-hitech-logo.png" // <- change this to your actual logo path
+            src="/images/sm-hitech-logo.png"
             alt="Logo"
             style={{ height: "45px", width: "auto" }}
           />
-        </Link>
+        </div>
 
-        {/* 🔹 Desktop Menu */}
+        {/* Desktop Menu */}
         <ul
           style={{
             display: "flex",
@@ -50,34 +60,35 @@ function Navbar() {
           className="navbar-links"
         >
           {[
-            { name: "Overview", path: "/overview" },
-            { name: "Amenities", path: "/amenities" },
-            { name: "Specifications", path: "/specifications" },
-            { name: "Floor Plans", path: "/floor-plans" },
-            { name: "Location", path: "/location" },
-            { name: "Builder Info", path: "/builder" },
-            { name: "Contact", path: "/contact" },
+            { name: "Overview", id: "overview" },
+            { name: "Amenities", id: "amenities" },
+            { name: "Specifications", id: "specifications" },
+            { name: "Floor Plans", id: "floorplans" },
+            { name: "Location", id: "location" },
+            { name: "Builder Info", id: "builder" },
+            { name: "Contact", id: "contact" },
           ].map((link) => (
-            <li key={link.path}>
-              <Link
-                to={link.path}
+            <li key={link.id}>
+              <span
+                onClick={() => scrollToSection(link.id)}
                 style={{
                   color: "#333",
                   fontWeight: "600",
                   fontFamily: "'Poppins', sans-serif",
                   textDecoration: "none",
+                  cursor: "pointer",
                   transition: "color 0.3s ease",
                 }}
                 onMouseEnter={(e) => (e.target.style.color = "#b38728")}
                 onMouseLeave={(e) => (e.target.style.color = "#333")}
               >
                 {link.name}
-              </Link>
+              </span>
             </li>
           ))}
         </ul>
 
-        {/* 🔹 Mobile Menu Toggle */}
+        {/* Mobile Menu Toggle */}
         <div
           onClick={() => setIsOpen(!isOpen)}
           style={{ display: "none", cursor: "pointer" }}
@@ -87,7 +98,7 @@ function Navbar() {
         </div>
       </div>
 
-      {/* 🔹 Mobile Dropdown Menu */}
+      {/* Mobile Dropdown */}
       {isOpen && (
         <motion.ul
           initial={{ opacity: 0, y: -10 }}
@@ -101,37 +112,34 @@ function Navbar() {
             textAlign: "center",
             boxShadow: "0 4px 10px rgba(0,0,0,0.05)",
           }}
-          className="mobile-menu"
         >
           {[
-            { name: "Overview", path: "/overview" },
-            { name: "Amenities", path: "/amenities" },
-            { name: "Specifications", path: "/specifications" },
-            { name: "Floor Plans", path: "/floor-plans" },
-            { name: "Location", path: "/location" },
-            { name: "Builder Info", path: "/builder" },
-            { name: "Contact", path: "/contact" },
+            { name: "Overview", id: "overview" },
+            { name: "Amenities", id: "amenities" },
+            { name: "Specifications", id: "specifications" },
+            { name: "Floor Plans", id: "floorplans" },
+            { name: "Location", id: "location" },
+            { name: "Builder Info", id: "builder" },
+            { name: "Contact", id: "contact" },
           ].map((link) => (
-            <li key={link.path} style={{ margin: "10px 0" }}>
-              <Link
-                to={link.path}
+            <li key={link.id} style={{ margin: "10px 0" }}>
+              <span
+                onClick={() => scrollToSection(link.id)}
                 style={{
                   color: "#333",
                   fontWeight: "600",
-                  textDecoration: "none",
                   fontFamily: "'Poppins', sans-serif",
+                  cursor: "pointer",
                 }}
-                onClick={() => setIsOpen(false)}
-
               >
                 {link.name}
-              </Link>
+              </span>
             </li>
           ))}
         </motion.ul>
       )}
 
-      {/* 🔹 Responsive CSS */}
+      {/* Responsive CSS */}
       <style>
         {`
           @media (max-width: 768px) {
